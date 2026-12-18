@@ -68,7 +68,7 @@ COMMENTS = [
 
 GENERAL = ("I thank the reviewer for a careful and constructive report. I have revised the manuscript to address every comment, and the revision adds five analyses, E9 to E13. They were run with new code (SubSurface_v7.py, release v2.2.0), which imports the original estimator, simulator and decision rules unchanged, and a self-test confirms that the gate at the original tolerance reproduces the earlier results exactly. "
            "All results and figures of the original submission are therefore unchanged. The new analyses are presented as robustness analyses added at revision, not as additional hypotheses. "
-           "In the marked version of the manuscript, new or changed text is highlighted in yellow.")
+           "In the marked version of the manuscript, new or changed text is highlighted in yellow. The whole manuscript was also copy-edited for language (punctuation and American English usage); these edits change no content and are not highlighted.")
 SUMMARY = [
     "New Sections 8.5–8.9 (E9 gate tolerance, E10 correlated and common-cause hazards, E11 cost of abstention, E12 truss-derived scaffold criterion, E13 published decision rules, including a matched-coverage comparison), with Figs. 13–16 and Table 7.",
     "New Section 9.5 on deployment and data integration, with Table 9, and new Section 9.6 on industrial translation and future research.",
