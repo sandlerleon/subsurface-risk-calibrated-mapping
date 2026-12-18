@@ -1,0 +1,50 @@
+{
+ "SubSurface_MC.py": {
+  "sha256": "14cecd5a8f18789b9ba58da5829779212720adbb26c1abc298e9f5c666b1aafe",
+  "bytes": 66902
+ },
+ "SubSurface_v6.py": {
+  "sha256": "f807edef90494218912f3d5241266f99f9c6e381d4be3f4955084fd3a460d985",
+  "bytes": 55570
+ },
+ "SubSurface_v7.py": {
+  "sha256": "b965691ffb68abcb088b4bb05056b5a54a782c609364afe9a6da04b3b03a0b44",
+  "bytes": 39868
+ },
+ "figure_generation_v7.py": {
+  "sha256": "9d4124af136f30112233280cd8de83fec2f5710e455594de916b8c6cfce409a3",
+  "bytes": 13550
+ },
+ "requirements.txt": {
+  "sha256": "2447e3ca81c8fa4b20a8a9f5cba784d9eaed13eb18b6030739a2e313be7c19d7",
+  "bytes": 383
+ },
+ "tests/test_subsurface.py": {
+  "sha256": "0a943eb8a735c354ef716203e16e978b89e96addab6a6ba14efb1ba9ecd2856c",
+  "bytes": 2371
+ },
+ "results_v7/results_v7.json": {
+  "sha256": "c26bf0edee6524621c5ca6ad7ee4217b7850d2b285d18047254d958a98c4413d",
+  "bytes": 1624843
+ },
+ "results_v7/figures/fig40_gate_tolerance.png": {
+  "sha256": "8b4a5373c331d442b9b2e99aba64d0acd5857361d3022b577998048c345b59b6",
+  "bytes": 299116
+ },
+ "results_v7/figures/fig41_correlated_hazards.png": {
+  "sha256": "2a4241689471e1d8748754d3e566a1307eddad6601a5882259c5ee5c49f3ab20",
+  "bytes": 327079
+ },
+ "results_v7/figures/fig42_abstention_cost.png": {
+  "sha256": "3cbd8487f49489471f2b21de6dd3460d022a017e427f2831929bc4ae251c48f7",
+  "bytes": 195031
+ },
+ "results_v7/figures/fig43_mechanics_benchmark.png": {
+  "sha256": "ae645a42b9a3da368959ec3a98ab468833497b913c7137a64605bf26e764897d",
+  "bytes": 271102
+ },
+ "results_v7/figures/fig44_decision_rules.png": {
+  "sha256": "fa549f46434d81ce0f85793853cec6c2eabd1c88bb03c519c766ff27728ba86a",
+  "bytes": 180477
+ }
+}

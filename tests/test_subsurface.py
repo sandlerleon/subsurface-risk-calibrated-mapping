@@ -32,6 +32,12 @@ def test_v6_selftests():
     assert not bad, bad
 
 
+def test_v7_selftests():
+    import SubSurface_v7 as W7
+    bad = [r for r in W7.selftests_v7(42, verbose=False) if not r["passed"]]
+    assert not bad, bad
+
+
 def test_reproducible_quick_experiment():
     import copy
     cfg = copy.deepcopy(S.CFG)
