@@ -203,11 +203,19 @@ def mkcurve(sc, m, c):
 
 
 BE = {(dom, sc): breakeven(dom, sc) for dom in (UT, SF) for sc in ("nominal", "weak_survey", "combined", "event_rate_and_bursts")}
+def gcv(dom, sc, m, c):
+    """E13 at matched coverage: mean conditional risk (%) of the score of rule m at coverage c"""
+    return 100.0 * v6(cvx(GPOL[dom][sc][m], "curve", c))
+
+
+UNSAFE_CUT = 100.0 * (1 - c7v(UT, 'nominal', 'G_5', 'unsafe_per_1000') / c7v(UT, 'nominal', 'D2', 'unsafe_per_1000'))
+VISIT_RISE = 100.0 * (c7v(UT, 'nominal', 'G_5', 'visits_per_1000') / c7v(UT, 'nominal', 'D2', 'visits_per_1000') - 1)
 GATE_COST_DISCUSSION = (
     "Section 8.7 puts numbers on that cost. Relative to the ungated estimator, the gate withheld about "
     f"{c7v(UT,'nominal','G_5','held_safe_per_1000') - c7v(UT,'nominal','D2','held_safe_per_1000'):.0f} more non-hazardous segment-months per 1000 in the nominal utility world and avoided about "
-    f"{c7v(UT,'nominal','D2','unsafe_per_1000') - c7v(UT,'nominal','G_5','unsafe_per_1000'):.1f} unsafe releases, so it is the cheaper policy only if a hazardous release costs more than about {BE[(UT,'nominal')]:.0f} unnecessary verifications; "
-    f"under the weak survey and the combined failures the ratio fell to {BE[(UT,'weak_survey')]:.1f} and {BE[(UT,'combined')]:.1f}. Since an excavation strike or a scaffold collapse costs far more than a trial pit or an inspection, the gate is cheap where it matters, under mismatch, and expensive where the nominal model holds. "
+    f"{c7v(UT,'nominal','D2','unsafe_per_1000') - c7v(UT,'nominal','G_5','unsafe_per_1000'):.1f} unsafe releases, so it has the lower expected cost only if an unsafe release costs more than about {BE[(UT,'nominal')]:.0f} withheld non-hazardous decision units; "
+    f"under the weak survey and the combined failures the ratio fell to {BE[(UT,'weak_survey')]:.1f} and {BE[(UT,'combined')]:.1f}. These ratios are thresholds in withheld decision-unit equivalents, not measured inspection costs: one withheld unit may need no visit of its own or several repeated ones, "
+    "and the cost of a verification depends on batching, delay and mobilization. Where an unsafe release is far costlier than a verification, as for a strike on a gas main or the collapse of an altered scaffold, the thresholds found under mismatch are low, and in these simulations the gate would be preferred; where the nominal model holds and consequences are minor, it would not. "
     "Where the operator can say which world it is in, by audits of the records and checks of the sensors, the gate can be relaxed; where it cannot, the cost of the abstention is the price of not knowing.")
 
 
@@ -219,7 +227,7 @@ ABSTRACT_TEXT = (
     "a decision is released only if the highest hazard probability over the model alternatives that the surveys have not rejected meets a risk criterion. "
     "At matched decision coverage, dynamic estimation lowered the conditional unsafe-decision risk by a factor of %.1f (utilities) and %.1f (scaffolds) relative to static-state fusion. "
     "Suppressing permit-matched changes left a hazardous, unflagged state after %s%% and %s%% of the changes made under a valid permit, against %s%% and %s%% when permits were used as context. "
-    "Point sensors added little to periodic surveys. The gate lowered risk under mismatch by abstaining, which paid off when an unsafe release costs more than %.0f to %.0f unnecessary inspections; "
+    "Point sensors added little to periodic surveys. The gate lowered risk under mismatch by abstaining, not by better ranking, which paid off when an unsafe release costs more than %.0f to %.0f withheld non-hazardous decisions; "
     "calibrated reject options lost their risk control when the survey degraded, and independence was non-conservative for strongly bay-clustered scaffold damage. "
     "The scaffold advantage held under 16 member-count definitions of an unsafe structure and under labels from a planar truss. "
     "Results are conditional on the simulated environments and are not validated against field data."
@@ -228,8 +236,8 @@ ABSTRACT_TEXT = (
 HL = [
     "Change-aware fusion tracks hazard states that evolve between observations.",
     "Work permits are used as context, not as proof that a change is safe.",
-    "A reliability gate lowers risk under model mismatch, mainly by abstaining.",
-    "Calibrated reject options failed when the survey degraded; the gate did not.",
+    "Reliability gating reduced risk under survey mismatch by limiting coverage.",
+    "Calibrated reject options lost risk control when the survey degraded.",
     "Tested on utilities and scaffolds, in simulation only, incl. a truss model.",
 ]
 assert all(len(h) <= 85 for h in HL), [len(h) for h in HL]

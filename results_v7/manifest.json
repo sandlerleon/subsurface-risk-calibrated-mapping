@@ -12,8 +12,8 @@
   "bytes": 39868
  },
  "figure_generation_v7.py": {
-  "sha256": "9d4124af136f30112233280cd8de83fec2f5710e455594de916b8c6cfce409a3",
-  "bytes": 13550
+  "sha256": "fbd0da8fa71f9cded0bda6528d2b61ef2eabda342fff576a566dd73dfe6013ce",
+  "bytes": 16235
  },
  "requirements.txt": {
   "sha256": "2447e3ca81c8fa4b20a8a9f5cba784d9eaed13eb18b6030739a2e313be7c19d7",
@@ -46,5 +46,9 @@
  "results_v7/figures/fig44_decision_rules.png": {
   "sha256": "fa549f46434d81ce0f85793853cec6c2eabd1c88bb03c519c766ff27728ba86a",
   "bytes": 180477
+ },
+ "results_v7/figures/fig45_matched_coverage.png": {
+  "sha256": "fbd22d307cff68da08a05e8daa8479b463ede60fbe59c7554d925e24ba79e6c8",
+  "bytes": 325641
  }
 }

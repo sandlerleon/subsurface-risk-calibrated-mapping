@@ -356,10 +356,22 @@ for dom, lab in DOMS:
         rows.append([ml] + ["%s / %s" % (f6(GP7[dom][s_][m]["dec"]["cond_risk"], 2), f6(GP7[dom][s_][m]["dec"]["coverage"], 1)) for s_ in SCN7])
     rows.append(["Retained (δ=5)"] + ["%.2f" % GP7[dom][s_]["retained"]["5"][0] for s_ in SCN7])
     H.table(doc, rows, widths=[0.95] + [0.95] * 6, size=5.6)
+H.para(doc, "Matched coverage (E13). Mean conditional risk (%%; ± 95%% t-interval half-width over %d test sites) when the decisions with the lowest score are released up to the stated coverage. "
+            "CRO and RCP apply their thresholds to the D2 probability and share its ranking. A lower risk at equal coverage means a better ranking of the hazards; the differences between the operating points of the main-text Table 7 combine ranking and coverage." % R7["meta"]["n_test_sites"], size=9)
+MCOV7 = [0.1, 0.2, 0.3, 0.4]
+MCM7 = [("D2", "D2 (= CRO, RCP)"), ("BMA", "BMA"), ("G_inf", "Envelope (δ=∞)"), ("G_0", "Gate δ=0"), ("G_5", "Gate δ=5")]
+for dom, lab in DOMS:
+    H.heading(doc, lab + ", matched coverage", 3)
+    scs = SCN7
+    rows = [["Score", "Coverage"] + [SCL7[s_] for s_ in scs]]
+    for m, ml in MCM7:
+        for j, c_ in enumerate(MCOV7):
+            rows.append([ml if j == 0 else "", "%d%%" % round(100 * c_)] + [cur(GP7[dom][s_][m], "curve", c_) for s_ in scs])
+    H.table(doc, rows, widths=[1.0, 0.5] + [0.9] * len(scs), size=5.4)
 
 H.heading(doc, "S19. Correlated and common-cause hazards (E10)", 1)
 H.para(doc, "Gaussian-copula modification events with latent correlation ρ within a group (utilities: 10-segment clusters or the whole site; scaffold: bays or the whole site); marginal event rates as in the nominal world. "
-            "φ: resulting correlation of the event indicators of two elements of one group. ρ_h: hazard-state correlation estimated on nominal calibration sites for the latent-correlation (C) structure probability. "
+            "φ: resulting correlation of the event indicators of two elements of one group. ρ_h: hazard-state correlation used by the latent-correlation (C) structure probability, estimated separately for each grouping and ρ on 12 separate calibration sites of 40 worlds simulated with the same dependence (scenario-matched calibration, labels known). B is conservative relative to the member probabilities it is given, not necessarily for the true structure hazard if those probabilities are miscalibrated. "
             "Cells: conditional risk / coverage (%%), and the 90th percentile over worlds of the per-world conditional risk (P90, %%). Scaffold methods: I independence, B dependence-free bound, C latent correlation. %d test sites of %d worlds." % (
                 max(4, R7["meta"]["n_test_sites"] // 2), max(20, R7["meta"]["worlds_per_site"] // 2)), size=9)
 for dom, lab in DOMS:
@@ -380,7 +392,7 @@ for dom, lab in DOMS:
 
 H.heading(doc, "S20. Operational cost of abstention (E11)", 1)
 H.para(doc, "Per 1000 decision units (utilities: segment-months; scaffold: scaffold-days). Withheld: verify or escalate; not hazardous: withheld units whose true state was not hazardous; verification entries: transitions into the verify state (a lower bound on the inspections); "
-            "visits (utilities): 10-segment blocks per month with at least one verification; unsafe: hazardous units released. Break-even: extra withheld non-hazardous units of the gate (δ = 5) per avoided unsafe release, relative to D2.", size=9)
+            "visits (utilities): 10-segment blocks per month with at least one verification; unsafe: hazardous units released. Break-even: extra withheld non-hazardous units of the gate (δ = 5) per avoided unsafe release, relative to D2. All counts are decision units, not inspection visits or costs: a withheld unit may be covered by a shared visit or need repeated ones.", size=9)
 CK = [("held_per_1000", "Withheld"), ("held_safe_per_1000", "Not hazardous"), ("verify_per_1000", "Verify"), ("verify_entries_per_1000", "Verify entries"), ("escalate_per_1000", "Escalate"), ("unsafe_per_1000", "Unsafe"), ("visits_per_1000", "Visits")]
 for dom, lab in DOMS:
     H.heading(doc, lab, 3)

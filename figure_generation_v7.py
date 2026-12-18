@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figures 40-44 (revision experiments E9-E13) from results_v7.json (written by SubSurface_v7.py --reproduce).
+"""Figures 40-45 (revision experiments E9-E13; fig45 = E13 at matched coverage) from results_v7.json (written by SubSurface_v7.py --reproduce).
 
     python figure_generation_v7.py --results results_v7/results_v7.json --out results_v7/figures
 """
@@ -227,6 +227,44 @@ def fig_baselines(R, out):
     return save(fig, out, "fig44_decision_rules")
 
 
+MC_PANELS = [("utility", "nominal"), ("utility", "weak_survey"), ("utility", "combined"), ("scaffold", "nominal"), ("scaffold", "event_rate_and_bursts"), ("scaffold", "combined")]
+MC_TITLE = {"nominal": "nominal", "weak_survey": "weak survey", "combined": "combined failures", "event_rate_and_bursts": "3x rate, bursts"}
+
+
+def fig_matched(R, out):
+    """E13 at matched coverage: risk-coverage curves of the scores (CRO and RCP threshold the D2 probability, so they share its curve) with each rule's operating point"""
+    curves = [("D2", "Dynamic D2 (also ranks CRO, RCP)", C["blue"], "-"), ("BMA", "Model averaging", C["green"], "-"), ("ENV", "Worst-case envelope", C["grey"], "-"),
+              ("G_0", "Gated, δ = 0", C["orange"], "--"), ("G_5", "Gated, δ = 5", C["red"], "-")]
+    ops = [("D2", C["blue"], "s"), ("BMA", C["green"], "^"), ("CRO", C["purple"], "D"), ("G_5", C["red"], "o")]
+    fig, axs = plt.subplots(2, 3, figsize=(7.6, 5.0))
+    for a, (dom, sc), s in zip(axs.ravel(), MC_PANELS, "abcdef"):
+        GP = R["gate_policies"][dom][sc]
+        for m, lab, col, ls in curves:
+            y = np.array([mv(v) for v in GP[m]["curve"]]) * 100
+            a.plot(V6.CGRID * 100, y, color=col, ls=ls, lw=1.1, label=lab)
+        for m, col, mk in ops:
+            cv, rk = mv(GP[m]["dec"]["coverage"]) * 100, mv(GP[m]["dec"]["cond_risk"]) * 100
+            if cv >= MINCOV:
+                a.plot(cv, rk, marker=mk, color=col, ls="none", ms=4.5, mec="white", mew=0.6)
+        a.set_xlim(0, 60)
+        a.set_yscale("log")
+        a.yaxis.set_major_locator(matplotlib.ticker.FixedLocator([0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]))
+        a.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: ("%g" % v)))
+        a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        a.set_title(("Utilities, " if dom == "utility" else "Scaffold, ") + MC_TITLE[sc])
+        a.set_xlabel(("Segment-months" if dom == "utility" else "Structure-days") + " released (%)")
+        if s in "ad":
+            a.set_ylabel("Conditional risk (%)")
+        panel(a, s, dx=-0.2)
+    h, l = axs[0, 0].get_legend_handles_labels()
+    from matplotlib.lines import Line2D
+    h += [Line2D([], [], marker=mk, color=col, ls="none", ms=4.5) for _, col, mk in ops]
+    l += ["Operating point: D2", "Operating point: averaging", "Operating point: CRO", "Operating point: gate (δ = 5)"]
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=6.4, bbox_to_anchor=(0.5, -0.01))
+    return save(fig, out, "fig45_matched_coverage")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results_v7/results_v7.json")
@@ -234,7 +272,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     R = json.load(open(a.results, encoding="utf-8"))
-    for fn in (fig_tolerance, fig_correlation, fig_cost, fig_mechanics, fig_baselines):
+    for fn in (fig_tolerance, fig_correlation, fig_cost, fig_mechanics, fig_baselines, fig_matched):
         print(fn(R, a.out))
 
 
